@@ -1,6 +1,6 @@
 {
   "name": "@sebastienrousseau/knip-config",
-  "version": "0.0.9",
+  "version": "0.0.10",
   "description": "Shareable Knip configuration rules for finding unused files, dependencies, and exports",
   "author": "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>",
   "license": "Apache-2.0 OR MIT",
@@ -54,7 +54,7 @@
     "knip": ">=5.0.0"
   },
   "devDependencies": {
-    "@sebastienrousseau/config-kit": "^0.0.9",
+    "@sebastienrousseau/config-kit": "^0.0.10",
     "knip": "^6.34.0"
   },
   "engines": {

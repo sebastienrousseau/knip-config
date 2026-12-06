@@ -3,7 +3,7 @@
 %global sitelib       %{_prefix}/lib/node_modules
 
 Name:           nodejs-sebastienrousseau-knip-config
-Version:        0.0.9
+Version:        0.0.10
 Release:        1%{?dist}
 Summary:        Shareable Knip configuration rules for finding unused files, dependencies, and exports
 
@@ -40,6 +40,9 @@ install -pm 0644 package.json %{buildroot}%{sitelib}/%{npm_scope}/%{npm_bare}/
 %{sitelib}/%{npm_scope}/%{npm_bare}/
 
 %changelog
+* Sun Dec 06 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com> - 0.0.10-1
+- Release 0.0.10.
+
 * Mon Nov 16 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com> - 0.0.9-1
 - Release 0.0.9.
 
