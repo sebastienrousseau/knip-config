@@ -1,3 +1,9 @@
+node-sebastienrousseau-knip-config (0.0.10-1) unstable; urgency=medium
+
+  * Release 0.0.10.
+
+ -- Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>  Sun, 06 Dec 2026 00:00:00 +0000
+
 node-sebastienrousseau-knip-config (0.0.9-1) unstable; urgency=medium
 
   * Release 0.0.9.
