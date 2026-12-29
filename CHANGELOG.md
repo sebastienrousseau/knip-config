@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The documentation header no longer shows a second search button that did
+  nothing: the site's security policy blocks its inline script. The working
+  search button, Ctrl+K and Cmd+K are unchanged.
+
 ## [0.0.10] - 2026-12-06
 
 ### Changed
