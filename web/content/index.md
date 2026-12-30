@@ -49,7 +49,7 @@ cta_secondary: "Reference Guide"
 start_h: "Start with one command"
 start_lead: "Install with your favourite package manager and extend in seconds."
 snippet_caption: "Install @sebastienrousseau/knip-config"
-snippet_code: "npm install --save-dev @sebastienrousseau/knip-config"
+snippet_code: "npm install --save-dev @sebastienrousseau/knip-config knip"
 features_h: "Key capabilities"
 features_lead: "Engineered for consistency, performance, and strict typing."
 f1_h: "Zero Runtime Dependencies"
@@ -103,25 +103,23 @@ Install the configuration as a development dependency using your preferred packa
 
 ```bash
 # Using npm
-npm install --save-dev @sebastienrousseau/knip-config
+npm install --save-dev @sebastienrousseau/knip-config knip
 
 # Using pnpm
-pnpm add -D @sebastienrousseau/knip-config
+pnpm add -D @sebastienrousseau/knip-config knip
 
 # Using yarn
-yarn add -D @sebastienrousseau/knip-config
+yarn add -D @sebastienrousseau/knip-config knip
 ```
 
 For advanced package manager configurations and offline workflows, consult our [Installation Guide](installation/).
 
-### Step 2: Configure `knip.json`
+### Step 2: Create `knip.config.js`
 
-Create or update your `knip.json` file at the root of your project to extend the shared configuration:
+Create `knip.config.js` at the root of your project. Knip does not read `knip.config.cjs`, and `knip.json` has no `extends`:
 
-```json
-{
-  "$schema": "https://unpkg.com/knip@5/overview/config.schema.json"
-}
+```js
+module.exports = require("@sebastienrousseau/knip-config");
 ```
 
 Learn how to customize specific rules and override settings in the [Usage Guide](usage/).
@@ -158,7 +156,7 @@ For a detailed breakdown of all exported configuration files and schema fields, 
 Knip prevents project bloat by automatically surfacing unused npm packages, stale types, and dead functions, reducing bundle size and attack surface.
 
 ### Can I override individual rules in my project?
-Yes. Every configuration allows local overrides directly within your `knip.json` file or inline settings. Detailed override recipes are documented in the [Usage Guide](usage/).
+Yes. Every configuration allows local overrides directly within your `knip.config.js` file. Detailed override recipes are documented in the [Usage Guide](usage/).
 
 ### Is @sebastienrousseau/knip-config safe for production CI/CD?
 Yes. The package complies with OpenSSF Best Practices criteria, carries an active OpenSSF Scorecard audit, and contains zero runtime dependencies. Every release undergoes continuous automated regression testing and CodeQL analysis.
