@@ -1,13 +1,13 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
-  <img src="./knip-config.svg" alt="knip-config logo" width="128" />
+  <img src="https://cloudcdn.pro/config/v1/logos/config.svg" alt="knip-config logo" width="128" />
 </p>
 
 <h1 align="center">@sebastienrousseau/knip-config</h1>
 
 <p align="center">
-  Shareable Knip configuration rules for finding unused files, dependencies, and exports
+  Shareable Knip settings for finding unused files, exports and dependencies.
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/knip-config"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/knip-config?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" /></a>
   <a href="https://www.bestpractices.dev/projects/14510"><img src="https://img.shields.io/cii/level/14510?style=for-the-badge&label=OpenSSF%20Best%20Practices&logo=openssf" alt="OpenSSF Best Practices" /></a>
   <a href="LICENSE-APACHE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" /></a>
-  <a href="#minimum-toolchain-policy"><img src="https://img.shields.io/badge/node->=%2020.0.0-93450a.svg?style=for-the-badge&logo=node.js" alt="Node >= 20.0.0" /></a>
+  <a href="#stability-guarantees"><img src="https://img.shields.io/badge/node->=%2020.0.0-93450a.svg?style=for-the-badge&logo=node.js" alt="Node >= 20.0.0" /></a>
 </p>
 
 ---
@@ -26,261 +26,201 @@
 
 ### Getting started
 
-- [Install](#install) — npm, pnpm, yarn, bun, source
-- [Requirements](#requirements) — runtime floor, platform support
-- [Quick Start](#quick-start) — import and extend in seconds
+- [Install](#install): npm, pnpm, yarn or bun
+- [Requirements](#requirements): Node.js and tool versions
+- [Quick Start](#quick-start): extend it in one file
 
 ### Ecosystem
 
-- [The configuration ecosystem](#the-configuration-ecosystem) — `@sebastienrousseau/config` family map at a glance
+- [The @sebastienrousseau/knip-config ecosystem](#the-sebastienrousseauknip-config-ecosystem): related packages
 
-### Configuration reference
+### Library reference
 
-- [Why this approach?](#why-this-approach) — design rationale and engineering principles
-- [Dead Code & Unused Dependency Audit](#dead-code--unused-dependency-audit) — before and after rule comparison
-- [Module compatibility](#module-compatibility) — dual CJS/ESM exports and TypeScript declarations
+- [Capabilities at a glance](#capabilities-at-a-glance): what is set
+- [Ecosystem comparison](#ecosystem-comparison): not published
+- [Benchmarks](#benchmarks): load time
+- [Features](#features): what the package does
+- [Configuration](#configuration): changing a setting
+- [Examples](#examples): runnable scripts
 
 ### Operational
 
-- [When not to use this configuration](#when-not-to-use-this-configuration) — boundaries and limitations
-- [Development](#development) — make targets, validation, test suite
-- [Security](#security) — supply chain, audit policies, commit integrity
-- [Documentation](#documentation) — all reference docs
-- [Stability guarantees](#stability-guarantees) — SemVer axis, deprecation window
-- [Minimum-toolchain policy](#minimum-toolchain-policy) — runtime floor guarantees
-- [License](#license) — dual license terms
+- [When not to use @sebastienrousseau/knip-config](#when-not-to-use-sebastienrousseauknip-config): limitations
+- [Development](#development): tests and lint
+- [Security](#security): reporting and release signing
+- [Documentation](#documentation): reference guides
+- [Stability guarantees](#stability-guarantees): versions and the Node.js floor
+- [License](#license)
 
 ---
 
 ## Install
 
-### Using a package manager
-
-Install `@sebastienrousseau/knip-config` as a development dependency:
-
 ```bash
-# npm
-npm install --save-dev @sebastienrousseau/knip-config
-
-# pnpm
-pnpm add -D @sebastienrousseau/knip-config
-
-# yarn
-yarn add -D @sebastienrousseau/knip-config
-
-# bun
-bun add -d @sebastienrousseau/knip-config
+npm install --save-dev @sebastienrousseau/knip-config knip
 ```
 
-### Build from source
-
-```bash
-git clone https://github.com/sebastienrousseau/knip-config.git
-cd knip-config
-make            # check + test
-```
+With another package manager, use `pnpm add -D`, `yarn add -D` or `bun add -d` and
+the same names. To install every web preset in the family at once, use
+[`@sebastienrousseau/config`](https://github.com/sebastienrousseau/config).
 
 ---
 
 ## Requirements
 
-- **Node.js 20.0.0 or newer.** Declared in `engines.node` and proved on every push: the CI matrix runs Node 20, 22, 24 on Linux, macOS and Windows, and fails if the matrix floor and `engines.node` disagree.
-- **npm 9.0.0 or newer** (or modern pnpm / yarn / bun).
-- **Module systems.** Full native support for ECMAScript Modules (ESM) and CommonJS (CJS).
-- **TypeScript 5.0 or newer** (optional, recommended for type checking).
+-  Node.js 20.0.0 or later. CI runs Node.js 20, 22 and 24 on Linux, macOS and
+  Windows.
+-  [Knip](https://knip.dev/) 5 or later
 
 ---
 
 ## Quick Start
 
-Knip reads `knip.json`, or a JS config that requires this package.
-
-### knip.config.cjs
+Create `knip.config.js`:
 
 ```js
 module.exports = require("@sebastienrousseau/knip-config");
 ```
 
----
+In a package with `"type": "module"`:
 
-## The configuration ecosystem
+```js
+export { default } from "@sebastienrousseau/knip-config";
+```
 
-`@sebastienrousseau/knip-config` is a focused satellite of the [`@sebastienrousseau/config`](https://github.com/sebastienrousseau/config) suite — a unified ecosystem of 21 single-purpose, zero-overhead developer configurations designed to share a single design philosophy, strict typing, and zero runtime dependencies.
-
-| Configuration | Target / Purpose | Native Standard |
-| :--- | :--- | :--- |
-| [`@sebastienrousseau/biome-config`](https://github.com/sebastienrousseau/biome-config) | Rust-powered linting & formatting | Biome 1.9+ |
-| [`@sebastienrousseau/browserslist-config`](https://github.com/sebastienrousseau/browserslist-config) | Target browser matrix | Browserslist 4+ |
-| [`@sebastienrousseau/c-config`](https://github.com/sebastienrousseau/c-config) | Modern C23 clang-format and clang-tidy rules | Clang 18+ / C23 |
-| [`@sebastienrousseau/c8-config`](https://github.com/sebastienrousseau/c8-config) | V8 native code coverage thresholds | c8 / V8 |
-| [`@sebastienrousseau/commitlint-config`](https://github.com/sebastienrousseau/commitlint-config) | Conventional Commits standard | Commitlint 19+ |
-| [`@sebastienrousseau/cpp-config`](https://github.com/sebastienrousseau/cpp-config) | Modern C++23 clang-format, tidy & cmake rules | Clang 18+ / C++23 |
-| [`@sebastienrousseau/csharp-config`](https://github.com/sebastienrousseau/csharp-config) | C# Roslyn analyzers and OmniSharp rules | .NET 8/9 / Roslyn |
-| [`@sebastienrousseau/dart-config`](https://github.com/sebastienrousseau/dart-config) | Dart and Flutter analysis_options presets | Dart 3.x / Flutter |
-| [`@sebastienrousseau/docker-config`](https://github.com/sebastienrousseau/docker-config) | Multi-stage Docker hardening | Hadolint / BuildKit |
-| [`@sebastienrousseau/eslint-config`](https://github.com/sebastienrousseau/eslint-config) | Strict ECMAScript & TypeScript linting | ESLint 9+ Flat Config |
-| [`@sebastienrousseau/go-config`](https://github.com/sebastienrousseau/go-config) | Golangci-lint, staticcheck, and revive rules | Go 1.22+ / golangci-lint |
-| [`@sebastienrousseau/java-config`](https://github.com/sebastienrousseau/java-config) | Checkstyle, SpotBugs, and PMD rulesets | Java 21+ / Checkstyle |
-| [`@sebastienrousseau/jsdoc-config`](https://github.com/sebastienrousseau/jsdoc-config) | Structured API documentation generation | JSDoc 4+ |
-| [`@sebastienrousseau/knip-config`](https://github.com/sebastienrousseau/knip-config) | Unused files, exports & dependencies audit | Knip 5+ |
-| [`@sebastienrousseau/kotlin-config`](https://github.com/sebastienrousseau/kotlin-config) | Official ktlint formatting and Detekt analysis | Kotlin 2.0+ / Detekt |
-| [`@sebastienrousseau/lefthook-config`](https://github.com/sebastienrousseau/lefthook-config) | Fast, parallel Git hook automation | Lefthook 1.7+ |
-| [`@sebastienrousseau/lua-config`](https://github.com/sebastienrousseau/lua-config) | Lua 5.4, Neovim LuaCheck and StyLua presets | Lua 5.4 / StyLua |
-| [`@sebastienrousseau/markdownlint-config`](https://github.com/sebastienrousseau/markdownlint-config) | Markdown document style & structure | markdownlint-cli2 |
-| [`@sebastienrousseau/mocha-config`](https://github.com/sebastienrousseau/mocha-config) | BDD testing settings & reporting | Mocha 10+ |
-| [`@sebastienrousseau/oxlint-config`](https://github.com/sebastienrousseau/oxlint-config) | Sub-millisecond Rust JavaScript linting | Oxlint |
-| [`@sebastienrousseau/php-config`](https://github.com/sebastienrousseau/php-config) | PER-CS 2.0, PSR-12 and Level 8 PHPStan | PHP 8.3+ / PHPStan |
-| [`@sebastienrousseau/playwright-config`](https://github.com/sebastienrousseau/playwright-config) | Cross-browser end-to-end testing | Playwright 1.40+ |
-| [`@sebastienrousseau/prettier-config`](https://github.com/sebastienrousseau/prettier-config) | Deterministic code formatting | Prettier 3+ |
-| [`@sebastienrousseau/python-config`](https://github.com/sebastienrousseau/python-config) | Hardened Ruff, Black, Flake8, and MyPy rules | Python 3.12+ / Ruff |
-| [`@sebastienrousseau/r-config`](https://github.com/sebastienrousseau/r-config) | Lintr and styler presets for data science | R 4.3+ / lintr |
-| [`@sebastienrousseau/remark-config`](https://github.com/sebastienrousseau/remark-config) | AST-based markdown verification | Remark 13+ |
-| [`@sebastienrousseau/ruby-config`](https://github.com/sebastienrousseau/ruby-config) | RuboCop and StandardRB rules for Ruby 3.3+ | Ruby 3.3+ / RuboCop |
-| [`@sebastienrousseau/rust-config`](https://github.com/sebastienrousseau/rust-config) | Hardened rustfmt formatting and Clippy lints | Rust 2021 / Clippy |
-| [`@sebastienrousseau/semantic-release-config`](https://github.com/sebastienrousseau/semantic-release-config) | Tag-driven automated releases & changelogs | semantic-release 24+ |
-| [`@sebastienrousseau/shell-config`](https://github.com/sebastienrousseau/shell-config) | Strict ShellCheck static analysis & shfmt presets | POSIX / Bash / ShellCheck |
-| [`@sebastienrousseau/size-limit-config`](https://github.com/sebastienrousseau/size-limit-config) | Performance bundle budget enforcement | Size Limit 11+ |
-| [`@sebastienrousseau/sql-config`](https://github.com/sebastienrousseau/sql-config) | Dialect-aware SQLFluff linting & formatting | SQLFluff / ANSI SQL |
-| [`@sebastienrousseau/stylelint-config`](https://github.com/sebastienrousseau/stylelint-config) | Modern CSS & SCSS quality assurance | Stylelint 16+ |
-| [`@sebastienrousseau/swift-config`](https://github.com/sebastienrousseau/swift-config) | Strict SwiftLint rules & SwiftFormat presets | Swift 5.10 / SwiftLint |
-| [`@sebastienrousseau/tailwindcss-config`](https://github.com/sebastienrousseau/tailwindcss-config) | Utility-first design tokens & typography | Tailwind CSS 4+ |
-| [`@sebastienrousseau/tsconfig-config`](https://github.com/sebastienrousseau/tsconfig-config) | Strict type checking & modern module resolution | TypeScript 5+ |
-| [`@sebastienrousseau/vitest-config`](https://github.com/sebastienrousseau/vitest-config) | Lightning-fast Vite-native unit testing | Vitest 2+ |
-| [`@sebastienrousseau/zig-config`](https://github.com/sebastienrousseau/zig-config) | Hardened ZLS and build formatting rules | Zig 0.13+ / ZLS |
-
-To adopt the complete suite with a single import, install the master meta-package:
+Then look for unused code:
 
 ```bash
-npm install --save-dev @sebastienrousseau/config
+npx knip
+```
+
+The file name matters: Knip does not read `knip.config.cjs`, and `knip.json` has
+no `extends`.
+
+---
+
+## The @sebastienrousseau/knip-config ecosystem
+
+This package is one of a family that shares one style and one version. The
+[family list](https://github.com/sebastienrousseau/config/blob/main/docs/FAMILY.md)
+has them all.
+
+| Component | Purpose | Use case |
+| :--- | :--- | :--- |
+| [knip-config](https://github.com/sebastienrousseau/knip-config) | Unused code and dependency detection | This package |
+| [config](https://github.com/sebastienrousseau/config) | Every web preset in one install | Adopting several tools at once |
+| [config-kit](https://github.com/sebastienrousseau/config-kit) | The tests every package in the family runs | Maintaining the family |
+
+---
+
+## Capabilities at a glance
+
+| Area | What is set |
+| :--- | :--- |
+| Entry points | `src/index` and a root `index`, in JavaScript or TypeScript |
+| Project files | Everything under `src/` |
+| Ignored | Type declarations, `coverage/` and `dist/` |
+| Formats | CommonJS and ES module exports with type declarations |
+
+---
+
+## Ecosystem comparison
+
+Not published. This package has not been measured against other shared
+configurations, so this README makes no comparison.
+
+---
+
+## Benchmarks
+
+| Scenario | Result | Environment |
+| :--- | ---: | :--- |
+| Loading the settings, average of 500 loads | 0.07 ms | macOS, Apple silicon, 2026-12-29 |
+
+`npm run bench` repeats it. How long the tool takes on your code depends on the
+tool and the code.
+
+---
+
+## Features
+
+- **One line to adopt.** Your config file re-exports this package.
+- **No runtime dependencies.** The package is settings only.
+- **Checked with Knip itself.** CI hands the settings to the real tool.
+
+---
+
+## Configuration
+
+Spread the settings to change them:
+
+```js
+const base = require("@sebastienrousseau/knip-config");
+
+module.exports = { ...base, entry: [...base.entry, "scripts/*.js"] };
 ```
 
 ---
 
-## Why this approach?
+## Examples
 
-Configuration rot is one of the most common vectors for project decay. Ad-hoc tool configurations copied between repositories quickly drift, leaving security vulnerabilities unpatched, formatting rules inconsistent, and CI times bloated.
-
-`@sebastienrousseau/knip-config` solves this with three deliberate engineering choices:
-
-1.  **Zero Runtime Dependencies**: The configuration contains only static, serialisable declarative definitions and clean programmatic adapters.
-1.  **Dual CJS/ESM Architecture**: Ships dedicated CommonJS (`index.cjs`) and ES Module (`index.mjs`) entrypoints alongside comprehensive TypeScript declarations (`index.d.ts`).
-1.  **Deterministic Governance**: Versioned strictly by `+0.0.1` per release, cryptographically signed with published PGP keys, and audited continuously.
+`npm run examples` runs the scripts in [`examples/`](examples/README.md): the
+CommonJS and ES module imports, and overrides.
 
 ---
 
-## Dead Code & Unused Dependency Audit
+## When not to use @sebastienrousseau/knip-config
 
-Scans JavaScript and TypeScript codebases to eliminate unused files, unreferenced exports, and orphan packages.
-
-### Before (Unstandardized)
-
-```javascript
-// Manual codebase auditing
-```
-
-### After (@sebastienrousseau/knip-config Enforced)
-
-```javascript
-// knip.json
-{
-  "extends": ["@sebastienrousseau/knip-config"]
-}
-```
-
----
-
-## Module Compatibility
-
-This package exports dual module entrypoints via `package.json` `exports`:
-
-```json
-"exports": {
-  ".": {
-    "types": "./index.d.ts",
-    "import": "./index.mjs",
-    "require": "./index.cjs"
-  }
-}
-```
-
-Full TypeScript declarations (`index.d.ts`) are included out of the box, providing rich IDE autocomplete and JSDoc documentation inline.
-
----
-
-## When not to use this configuration
-
-When maintaining dynamic meta-programming codebases where runtime `eval` or dynamic string imports prevent static AST dependency analysis.
+- **Your entry points are elsewhere** than `src/index` or a root `index`. Override `entry`, or write your own settings.
+- **Your code loads modules by computed names.** Knip reads the source without running it, so it reports those files as unused.
 
 ---
 
 ## Development
 
-Contributors use a standard POSIX `Makefile` as the convention-based task runner:
-
-| Task | Command | Purpose |
-| :--- | :--- | :--- |
-| Default gate | `make` | Runs full test and lint battery |
-| Unit tests | `make test` | Executes native validation test suite |
-| Lints | `make lint` | Runs syntax and code quality checks |
-| Clean | `make clean` | Removes node_modules and temporary cache |
-
 ```bash
 git clone https://github.com/sebastienrousseau/knip-config.git
 cd knip-config
-make test
+npm ci
+make                  # tests, then lint
 ```
+
+[`DEVELOPMENT.md`](DEVELOPMENT.md) covers the toolchain and what CI checks.
 
 ---
 
 ## Security
 
-- **Private Reporting**: Report security vulnerabilities through [GitHub private vulnerability reporting](https://github.com/sebastienrousseau/knip-config/security/advisories/new). Expect an initial response within 48 hours and a mitigation plan within 7 days.
-- **Commit Integrity**: All commits on `main` and release tags are cryptographically signed.
-- **Release Signing Key**: The release-signing PGP key is published in [`KEYS.asc`](KEYS.asc).
-- **Supply Chain**: Monitored continuously via Dependabot, CodeQL, and SLSA provenance. See [`SECURITY.md`](SECURITY.md) for details.
+Report vulnerabilities privately, as [`SECURITY.md`](SECURITY.md) describes.
+Dependabot, CodeQL and OpenSSF Scorecard run on the repository. Commits on `main`
+are signed, and the release key is in [`KEYS.asc`](KEYS.asc):
 
 ```text
 4B7F16C909C7A8EE9BED338A4F047EDF5F90F638
 ```
 
-Signing key `Sebastien Rousseau <sebastian.rousseau@gmail.com>`, ed25519, expires 2028-08-16.
-
 ---
 
 ## Documentation
 
-- **[Architecture](docs/ARCHITECTURE.md)** — Architectural design, directory structure, and invariants.
-- **[Development Guide](DEVELOPMENT.md)** — Toolchain prerequisites, task reproduction, and CI gates.
-- **[Governance](GOVERNANCE.md)** — Maintainer-led project model and decision-making framework.
-- **[Support Guide](SUPPORT.md)** — Channels for help, bug reports, and feature requests.
-- **[Ecosystem Suite](https://github.com/sebastienrousseau/config)** — The `@sebastienrousseau/config` family repository.
+- [API](docs/API.md), [features](docs/FEATURES.md) and [migration](docs/MIGRATION.md)
+- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/adr/README.md)
+- [Changelog](CHANGELOG.md)
+- [Governance](GOVERNANCE.md) and [support](SUPPORT.md)
 
 ---
 
 ## Stability guarantees
 
-- **SemVer Discipline**: Versioning increments strictly by `+0.0.1` following the repository lifecycle standard.
-- **Output Stability**: A rule change that alters linting or formatting output in consumer code is treated as a notable breaking event, clearly documented in [`CHANGELOG.md`](CHANGELOG.md).
-- **Deprecation Window**: Deprecated options or configurations remain supported for at least two release cycles before removal.
-
----
-
-## Minimum-toolchain policy
-
-The minimum supported Node.js version is **20.0.0**. The floor may raise only when:
-
-1.  An upstream LTS version reaches official End-of-Life (EOL).
-1.  The reason is explicitly recorded in `CHANGELOG.md` and `DEVELOPMENT.md`.
+-  **Versions** move in `0.0.1` steps, together with the rest of the family.
+-  **Rules:** below 0.1.0 any release may change what is reported in your code. The
+  changelog names each change.
+-  **Node.js 20.0.0** is the minimum. It rises only when an older version reaches the
+  end of its support, and the changelog says so.
 
 ---
 
 ## License
 
-Dual-licensed under either:
-
-- **Apache License, Version 2.0** ([`LICENSE-APACHE`](LICENSE-APACHE))
-- **MIT License** ([`LICENSE-MIT`](LICENSE-MIT))
-
-at your option.
-
-`SPDX-License-Identifier: Apache-2.0 OR MIT`
+Dual-licensed under [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT), at your
+option.

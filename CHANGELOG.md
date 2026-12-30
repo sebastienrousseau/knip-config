@@ -7,8 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- CI checks that the README keeps the portfolio template's sections.
+
+### Changed
+
+- The README follows the portfolio template, and its logo comes from cloudcdn.pro.
+
 ### Fixed
 
+- The README and the documentation site say to create `knip.config.js`. Knip
+  ignores the `knip.config.cjs` they named before and rejects `extends`.
 - The documentation header no longer shows a second search button that did
   nothing: the site's security policy blocks its inline script. The working
   search button, Ctrl+K and Cmd+K are unchanged.

@@ -62,25 +62,25 @@ Install `@sebastienrousseau/knip-config` as a development dependency using your 
 ## npm
 
 ```bash
-npm install --save-dev @sebastienrousseau/knip-config
+npm install --save-dev @sebastienrousseau/knip-config knip
 ```
 
 ## pnpm
 
 ```bash
-pnpm add -D @sebastienrousseau/knip-config
+pnpm add -D @sebastienrousseau/knip-config knip
 ```
 
 ## yarn
 
 ```bash
-yarn add -D @sebastienrousseau/knip-config
+yarn add -D @sebastienrousseau/knip-config knip
 ```
 
 ## bun
 
 ```bash
-bun add -d @sebastienrousseau/knip-config
+bun add -d @sebastienrousseau/knip-config knip
 ```
 
 ## From Source
